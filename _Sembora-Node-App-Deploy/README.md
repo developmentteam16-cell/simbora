@@ -50,7 +50,7 @@ For a custom domain, Vercel, or root-level Sites hosting, leave `NEXT_PUBLIC_BAS
 | `NEXT_PUBLIC_BUSINESS_WHATSAPP` | `917207887445` |
 | `NEXT_PUBLIC_BUSINESS_PHONE` | `+917207887445` |
 | `NEXT_PUBLIC_BUSINESS_EMAIL` | Empty until an official email is provided |
-| `NEXT_PUBLIC_API_BASE_URL` | Local Node API URL, currently `http://127.0.0.1:8001/api` |
+| `NEXT_PUBLIC_API_BASE_URL` | Same-origin API path, `/api` (the deployment server proxies API requests) |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL, supplied automatically by Pages workflow |
 | `NEXT_PUBLIC_BASE_PATH` | Empty for root hosting, `/Varnihka` for GitHub Pages |
 

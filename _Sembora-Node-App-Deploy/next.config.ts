@@ -8,5 +8,17 @@ const config = (phase: string): NextConfig => ({
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
   images: { unoptimized: true },
   trailingSlash: true,
+  ...(phase === PHASE_DEVELOPMENT_SERVER ? { skipTrailingSlashRedirect: true } : {}),
+  ...(phase === PHASE_DEVELOPMENT_SERVER
+    ? {
+        async rewrites() {
+          const apiPort = process.env.API_PORT || "8001";
+          return [
+            { source: "/api/:path*", destination: `http://127.0.0.1:${apiPort}/api/:path*` },
+            { source: "/uploads/:path*", destination: `http://127.0.0.1:${apiPort}/api/uploads/:path*` },
+          ];
+        },
+      }
+    : {}),
 });
 export default config;

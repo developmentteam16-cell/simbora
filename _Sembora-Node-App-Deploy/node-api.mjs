@@ -28,7 +28,7 @@ const appOrigin = process.env.APP_ORIGIN || "http://localhost:3000";
 const allowedOrigins = new Set([appOrigin,"http://localhost:3000","http://127.0.0.1:3000"]);
 const reply = (res, status, body) => { res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }); res.end(JSON.stringify(body)); };
 const cookieMap = (req) => Object.fromEntries(String(req.headers.cookie||"").split(";").map((v)=>v.trim().split(/=(.*)/s).slice(0,2)).filter(([k,v])=>k&&v!==undefined).map(([k,v])=>[k,decodeURIComponent(v)]));
-function setCookie(res,name,value,{httpOnly=true,maxAge=28800}={}){const secure=process.env.COOKIE_SECURE!=="false";const line=`${name}=${encodeURIComponent(value)}; Path=/; SameSite=None${httpOnly?"; HttpOnly":""}${secure?"; Secure":""}; Max-Age=${maxAge}`;const current=res.getHeader("Set-Cookie");res.setHeader("Set-Cookie",[...(Array.isArray(current)?current:current?[String(current)]:[]),line]);}
+function setCookie(res,name,value,{httpOnly=true,maxAge=28800}={}){const secure=process.env.COOKIE_SECURE===undefined?appOrigin.startsWith("https://"):process.env.COOKIE_SECURE==="true";const sameSite=secure?"None":"Lax";const line=`${name}=${encodeURIComponent(value)}; Path=/; SameSite=${sameSite}${httpOnly?"; HttpOnly":""}${secure?"; Secure":""}; Max-Age=${maxAge}`;const current=res.getHeader("Set-Cookie");res.setHeader("Set-Cookie",[...(Array.isArray(current)?current:current?[String(current)]:[]),line]);}
 function csrfValid(req){const token=cookieMap(req).csrf;const sent=req.headers["x-csrf-token"];return Boolean(token&&typeof sent==="string"&&token.length===sent.length&&timingSafeEqual(Buffer.from(token),Buffer.from(sent)));}
 function requireCsrf(req){if(!csrfValid(req))throw Object.assign(new Error("Session security check failed. Refresh the page and try again."),{status:419});}
 function hashPassword(password){const salt=randomBytes(16).toString("hex");return scrypt(password,salt,64).then((hash)=>`scrypt$${salt}$${Buffer.from(hash).toString("hex")}`);}
@@ -81,7 +81,7 @@ const server=createServer(async(req,res)=>{
   if(allowedOrigins.has(incoming)){res.setHeader("Access-Control-Allow-Origin",incoming);res.setHeader("Access-Control-Allow-Credentials","true");res.setHeader("Vary","Origin");}
   res.setHeader("Access-Control-Allow-Headers","Content-Type, X-CSRF-Token");res.setHeader("Access-Control-Allow-Methods","GET, POST, PUT, DELETE, OPTIONS");
   if(req.method==="OPTIONS"){res.writeHead(204);return res.end();}
-  const url=new URL(req.url||"/",`http://${req.headers.host||"localhost"}`), path=url.pathname.replace(/^\/api(?=\/|$)/,"")||"/";
+  const url=new URL(req.url||"/",`http://${req.headers.host||"localhost"}`), path=url.pathname.replace(/^\/api(?=\/|$)/,"").replace(/\/+$/ ,"")||"/";
   try{
     if(path==="/health"&&req.method==="GET"){await pool.query("SELECT 1");return reply(res,200,{data:{api:"ok",database:"connected"}});}
     if(path==="/csrf"&&req.method==="GET"){const csrfToken=randomBytes(24).toString("hex");setCookie(res,"csrf",csrfToken,{httpOnly:false});return reply(res,200,{csrfToken});}
