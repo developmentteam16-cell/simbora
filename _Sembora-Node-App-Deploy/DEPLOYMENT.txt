@@ -1,0 +1,26 @@
+﻿SEMBORA LAND ADVISORY — NODE APP DEPLOYMENT
+
+This archive is a complete Node.js application. Extract it so package.json is at the application root.
+
+Requirements
+- Node.js 20 or newer
+- MySQL database
+- Hosting that supports a persistent Node.js process
+
+Install and run
+1. In the hosting panel select the extracted directory containing package.json as the app root.
+2. Install dependencies with: npm ci
+3. Build the site with: npm run build
+4. Start the app with: npm start
+5. The server binds to 0.0.0.0 and uses the PORT assigned by the hosting panel. It serves the static frontend and proxies /api requests to the included Node API.
+
+Required environment values
+- DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD: credentials for the MySQL database.
+- SESSION_SECRET: a long, random secret.
+- APP_ORIGIN and PUBLIC_API_ORIGIN: the site's public HTTPS origin, for example https://www.example.com.
+- NEXT_PUBLIC_API_BASE_URL=/api
+
+Database
+Import the SQL migrations in database/migrations in numeric order. Configure database credentials in the hosting environment. Do not upload private .env files. Use .env.example as a reference and replace every placeholder in the host's environment configuration.
+
+The homepage includes demo properties. For production, replace demo content with verified listings. Property enquiry and administration functions require the configured MySQL database. Contact buttons use the Sembora WhatsApp number embedded in the frontend.

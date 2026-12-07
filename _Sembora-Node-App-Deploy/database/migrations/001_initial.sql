@@ -1,0 +1,60 @@
+CREATE TABLE admins (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL,
+ email VARCHAR(254) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
+ is_active BOOLEAN NOT NULL DEFAULT TRUE, last_login DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE properties (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, property_reference VARCHAR(40) NOT NULL UNIQUE,
+ title VARCHAR(180) NOT NULL, slug VARCHAR(220) NOT NULL UNIQUE, description TEXT NOT NULL,
+ property_type VARCHAR(60) NOT NULL, listing_purpose ENUM('Buy','Sell') NOT NULL DEFAULT 'Buy',
+ price DECIMAL(15,2) NOT NULL, state VARCHAR(100) NOT NULL, district VARCHAR(100) NULL,
+ city VARCHAR(100) NOT NULL, locality VARCHAR(160) NOT NULL, land_area DECIMAL(12,2) NULL,
+ area_unit VARCHAR(24) NULL, bedrooms TINYINT UNSIGNED NULL, bathrooms TINYINT UNSIGNED NULL,
+ amenities JSON NULL, is_featured BOOLEAN NOT NULL DEFAULT FALSE,
+ status ENUM('Draft','Published','Sold','Unavailable') NOT NULL DEFAULT 'Draft',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ INDEX idx_property_public(status,listing_purpose,price), INDEX idx_property_location(state,district,city,locality), INDEX idx_property_featured(is_featured,status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE property_images (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, property_id BIGINT UNSIGNED NOT NULL,
+ image_path VARCHAR(500) NOT NULL, is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+ display_order SMALLINT UNSIGNED NOT NULL DEFAULT 0, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_images_property FOREIGN KEY(property_id) REFERENCES properties(id) ON DELETE CASCADE,
+ INDEX idx_images_property(property_id,is_primary,display_order)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE enquiries (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(120) NOT NULL,
+ phone VARCHAR(24) NOT NULL, email VARCHAR(254) NULL, enquiry_type VARCHAR(40) NOT NULL,
+ property_id BIGINT UNSIGNED NULL, preferred_location VARCHAR(250) NULL, budget VARCHAR(100) NULL,
+ message TEXT NULL, status ENUM('New','Contacted','Follow-up','Converted','Closed') NOT NULL DEFAULT 'New',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_enquiries_property FOREIGN KEY(property_id) REFERENCES properties(id) ON DELETE SET NULL,
+ INDEX idx_enquiry_status_date(status,created_at), INDEX idx_enquiry_customer(customer_name,phone)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE customer_reviews (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, customer_name VARCHAR(120) NOT NULL,
+ customer_image VARCHAR(500) NULL, rating TINYINT UNSIGNED NOT NULL,
+ review_text TEXT NOT NULL, is_approved BOOLEAN NOT NULL DEFAULT FALSE,
+ is_published BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT chk_review_rating CHECK(rating BETWEEN 1 AND 5), INDEX idx_review_public(is_approved,is_published)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE website_settings (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, setting_key VARCHAR(90) NOT NULL UNIQUE,
+ setting_value TEXT NOT NULL, updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE admin_activity_logs (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, admin_id BIGINT UNSIGNED NOT NULL,
+ action VARCHAR(80) NOT NULL, entity_type VARCHAR(60) NOT NULL, entity_id BIGINT UNSIGNED NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_logs_admin FOREIGN KEY(admin_id) REFERENCES admins(id) ON DELETE RESTRICT,
+ INDEX idx_logs_admin_date(admin_id,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE api_rate_limits (
+ rate_key CHAR(64) PRIMARY KEY, request_count INT UNSIGNED NOT NULL,
+ window_started DATETIME NOT NULL, INDEX idx_rate_window(window_started)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,0 +1,37 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, Factory, FileCheck2, Handshake, Scale, Warehouse, Building2, MapPinned, ShieldCheck } from "lucide-react";
+import { photo } from "@/lib/data";
+import { whatsapp } from "@/lib/business";
+import { HomeLandShowcase } from "./home-land";
+
+export function ContactCTA() {
+  return <section className="contact-cta sembora-contact-cta"><div><span className="eyebrow">A DIRECT CONVERSATION</span><h2>Land decisions deserve clarity.</h2><p>Tell us what you are looking for. Our team will help you take the next step.</p></div><a className="button button-gold" href={whatsapp("Hello Sembora Group, I would like to discuss a large land requirement.")}>Talk to our team <ArrowUpRight size={18}/></a></section>;
+}
+
+const uses = [
+  { icon: Building2, title: "Company campuses", text: "Large parcels for offices, operations and future expansion." },
+  { icon: Warehouse, title: "Warehousing & logistics", text: "Land suited to distribution, storage and supply chain needs." },
+  { icon: MapPinned, title: "Showrooms & commercial use", text: "Find a site that supports access, visibility and scale." },
+  { icon: Factory, title: "Industrial operations", text: "Acreage for facilities, manufacturing and future growth." },
+];
+
+export default function Home() {
+  return <>
+    <section className="sembora-hero">
+      <Image src={photo("photo-1500382017468-9049fed747ef", 2200)} alt="Wide open land ready for a large scale commercial vision" fill priority sizes="100vw" className="sembora-hero-image" />
+      <div className="sembora-hero-shade" />
+      <div className="sembora-hero-copy"><span className="eyebrow">LAND. LEGACY. LEADERSHIP.</span><h1>Land for business.<br/><em>Handled with clarity.</em></h1><p>Connecting landowners directly with companies seeking acreage for showrooms, warehouses and business growth.</p><div className="sembora-actions"><Link href="/buy/" className="button button-gold">Find land for business <ArrowUpRight size={18}/></Link><Link href="/sell/" className="button button-light-outline">I own land <ArrowUpRight size={18}/></Link></div><small className="hero-assurance"><ShieldCheck size={16}/> Direct introductions. Documented process. Legal team support.</small></div>
+      <div className="sembora-hero-note"><span>01 / 03</span><b>Large land parcels</b><small>For business and enterprise</small></div>
+    </section>
+    <section className="sembora-proof"><div><Handshake/><span><b>Direct connection</b><small>Buyer to landowner</small></span></div><div><Scale/><span><b>Legal team support</b><small>Guidance through the process</small></span></div><div><FileCheck2/><span><b>Paperwork-led</b><small>Clear records and signatures</small></span></div><div><MapPinned/><span><b>Acreage focused</b><small>For commercial requirements</small></span></div></section>
+    <section className="sembora-intro"><div><span className="eyebrow">A MORE DIRECT WAY TO DEAL IN LAND</span><h2>Right land.<br/><em>Right people at the table.</em></h2></div><div><p>Sembora Group brings landowners and business buyers together without a broker in the middle. We focus on sizeable land parcels for practical commercial use, with a legal team supporting the transaction and its paperwork.</p><Link className="link-arrow" href="/about/">Meet Sembora Group <ArrowUpRight size={17}/></Link></div></section>
+    <HomeLandShowcase />
+    <section className="sembora-uses"><div className="section-heading"><div><span className="eyebrow">LAND WITH A PURPOSE</span><h2>Built around business needs.</h2><p>Large parcels for organisations planning what comes next.</p></div></div><div className="sembora-use-grid">{uses.map(({icon:Icon,title,text})=><article key={title}><span className="sembora-use-icon"><Icon size={24}/></span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+    <section className="sembora-sectors"><div className="sembora-sectors-heading"><span className="eyebrow">ONE DIRECT CONVERSATION</span><h2>Space for the next stage<br/><em>of your business.</em></h2><p>Share your intended use, preferred Tamil Nadu district and acreage. We’ll help you explore suitable landowner introductions.</p><Link href="/buy/" className="button button-gold">Describe your land requirement <ArrowUpRight size={17}/></Link></div><div className="sembora-sector-list">{[["01","Logistics & distribution","Plan for storage, movement and regional reach."],["02","Retail & showrooms","Look for a site that fits your visibility and access needs."],["03","Manufacturing","Explore acreage for facilities and operations."],["04","Company expansion","Find room for a new campus or future growth."]].map(([number,title,text])=><article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight size={18}/></article>)}</div></section>
+    <section className="sembora-legal-band"><div className="sembora-legal-heading"><span className="eyebrow">CLARITY THROUGH THE PROCESS</span><h2>Direct introductions.<br/><em>Paperwork at every step.</em></h2><p>Our legal team supports the transaction from document review through agreed terms and signatures.</p></div><div className="sembora-legal-steps">{[{icon:Handshake,title:"Buyer and landowner introduction",text:"Speak directly about the land and the proposed transaction."},{icon:FileCheck2,title:"Document review",text:"Organise the relevant records and due diligence with legal support."},{icon:Scale,title:"Agreed terms and signatures",text:"Record the agreed terms and complete the paperwork with both parties."}].map(({icon:Icon,title,text})=><article key={title}><span><Icon size={22}/></span><h3>{title}</h3><p>{text}</p></article>)}</div></section>
+    <section className="sembora-process"><div className="sembora-process-image"><Image src={photo("photo-1486406146926-c627a92ad1ab",1100)} alt="Commercial buildings representing business land requirements" fill sizes="(max-width: 800px) 100vw, 50vw"/></div><div className="sembora-process-copy"><span className="eyebrow">A CLEAR PATH FOR BOTH SIDES</span><h2>Every step,<br/><em>properly documented.</em></h2><p>From the first conversation through due diligence and signing, our legal team helps keep the process clear and recorded.</p><ol>{[["Understand the requirement","We learn the intended use, location and acreage needed."],["Connect both parties","Buyers and landowners speak directly about the opportunity."],["Review and document","The legal team supports checks, paperwork and signatures."],["Move forward with clarity","Both parties understand the agreed next steps."]].map(([title,text],i)=><li key={title}><b>0{i+1}</b><span><strong>{title}</strong><small>{text}</small></span></li>)}</ol><Link href="/contact/" className="link-arrow">How the process works <ArrowUpRight size={17}/></Link></div></section>
+    <section className="sembora-audience"><div><span className="eyebrow">FOR LANDOWNERS & BUSINESS BUYERS</span><h2>Start with a direct conversation.</h2><p>Whether you have land to offer or acreage to secure, tell us what you need and we’ll connect you with the right next step.</p></div><div className="sembora-audience-actions"><Link href="/sell/" className="button button-gold">I have land to offer <ArrowUpRight size={17}/></Link><Link href="/buy/" className="button button-outline">I need land for business <ArrowUpRight size={17}/></Link></div></section>
+    <ContactCTA />
+  </>;
+}

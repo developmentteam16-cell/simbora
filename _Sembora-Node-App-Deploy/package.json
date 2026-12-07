@@ -1,0 +1,51 @@
+{
+    "name": "varnikha-properties",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+    "api": "node node-api.mjs",
+    "seed:demo": "node scripts/seed-demo.mjs",
+        "seed:admin-projects": "node scripts/seed-admin-projects.mjs",
+    "admin:setup": "node scripts/set-admin-password.mjs",
+        "build": "next build --no-lint",
+        "start": "node scripts/serve.mjs",
+        "lint": "eslint .",
+        "typecheck": "tsc --noEmit",
+        "test": "tsx --test tests/*.test.ts"
+    },
+    "dependencies": {
+        "@radix-ui/react-slot": "^1.2.3",
+        "@supabase/supabase-js": "^2.57.0",
+        "@vitejs/plugin-react": "^6.3.0",
+        "axios": "^1.21.1",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "framer-motion": "^12.23.0",
+        "lucide-react": "^0.468.0",
+        "mysql2": "^3.24.6",
+        "next": "^15.5.12",
+        "react": "^19.1.0",
+        "react-dom": "^19.1.0",
+        "react-router-dom": "^7.18.6",
+        "tailwind-merge": "^3.3.0",
+        "vite": "^8.3.8",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@electric-sql/pglite": "^0.5.16",
+        "@tailwindcss/postcss": "^4.1.0",
+        "@types/node": "^22.0.0",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
+        "eslint": "^9.35.0",
+        "eslint-config-next": "^15.5.12",
+        "playwright-core": "^1.56.1",
+        "tailwindcss": "^4.1.0",
+        "tsx": "^4.20.0",
+        "typescript": "^5.9.0"
+    },
+    "overrides": {
+        "postcss": "^8.5.33"
+    }
+}
